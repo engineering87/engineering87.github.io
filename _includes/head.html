@@ -8,10 +8,12 @@
        script-src has no 'unsafe-inline'. The only third party is Google Analytics, loaded by
        consent.js after the visitor accepts cookies. style-src keeps 'unsafe-inline' for DarkReader,
        Mermaid and KaTeX, which set inline styles.
-       The sha256 hash allows only DarkReader's own injected "darkreader--proxy" script (v4.9.135):
-       recompute it (the browser console prints the expected hash) when DarkReader is updated.
+       The two sha256 hashes allow only DarkReader's own injected "darkreader--proxy" script (v4.9.135).
+       The script text is the source of a function in darkreader.js, so its hash depends on line endings:
+       H5u8... = LF (what GitHub Pages serves), Xwe1... = CRLF (a Windows working copy with core.autocrlf).
+       Recompute both (the browser console prints the expected hash) when DarkReader is updated.
        To re-enable utterances comments, add https://utteranc.es to script-src and frame-src. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Xwe1M5Mzr2nx6UQ9BB6nB9ttBuImF5WyeVk4UW8dl6o=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H5u8JvoGrLPw614JRPAZVMm9XLuVTHNA/zpzvp67HpQ=' 'sha256-Xwe1M5Mzr2nx6UQ9BB6nB9ttBuImF5WyeVk4UW8dl6o=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Begin SEO -->
