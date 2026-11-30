@@ -3,6 +3,16 @@
   
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Content Security Policy: GitHub Pages cannot send custom headers, so it is declared here.
+       All JavaScript is self-hosted and lives in /js (no inline scripts or onclick handlers), so
+       script-src has no 'unsafe-inline'. The only third party is Google Analytics, loaded by
+       consent.js after the visitor accepts cookies. style-src keeps 'unsafe-inline' for DarkReader,
+       Mermaid and KaTeX, which set inline styles.
+       The sha256 hash allows only DarkReader's own injected "darkreader--proxy" script (v4.9.135):
+       recompute it (the browser console prints the expected hash) when DarkReader is updated.
+       To re-enable utterances comments, add https://utteranc.es to script-src and frame-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Xwe1M5Mzr2nx6UQ9BB6nB9ttBuImF5WyeVk4UW8dl6o=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Begin SEO -->
   {% seo %}
@@ -12,50 +22,28 @@
   <link rel="stylesheet" type="text/css" href="/css/override.css">
   {% feed_meta %}
   {% if jekyll.environment == 'production' and site.google_analytics -%}
-  <!-- Begin Google Analytics -->
-  {% include google-analytics.html %}
-  <!-- End Google Analytics -->
+  <!-- Google Analytics is loaded by consent.js only after the visitor accepts cookies -->
+  <script src="/js/consent.js" data-ga-id="{{ site.google_analytics }}" defer></script>
   {%- endif %}
   
-  <!-- Begin highlight.js support -->
+  <!-- highlight.js 11.12.0 (self-hosted) -->
   <link rel="stylesheet" href="/js/highlightjs/styles/github.css">
   <link rel="stylesheet" href="/js/highlightjs/styles/ssms.css" />
-  <script type="text/javascript" src="/js/highlightjs/highlight.min.js"></script>
-  <script type="text/javascript" src="/js/highlightjs/languages/plaintext.min.js"></script>
-  <script type="text/javascript" src="/js/highlightjs/languages/powershell.min.js"></script>
-  <script type="text/javascript" src="/js/highlightjs/languages/tsql.min.js"></script>
-  <script type="text/javascript"> hljs.highlightAll(); </script>
-  <!-- end highlight.js support -->
+  <script src="/js/highlightjs/highlight.min.js"></script>
+  <script src="/js/highlightjs/languages/plaintext.min.js"></script>
+  <script src="/js/highlightjs/languages/powershell.min.js"></script>
+  <script src="/js/highlightjs/languages/tsql.min.js"></script>
   
   {% if jekyll.environment == 'production' -%}
-  <!-- dark theme using DarkReader -->
-  <script src="//unpkg.com/darkreader@4.9.40/darkreader.js"></script>
-  <script type="text/javascript">
-    DarkReader.setFetchMethod(window.fetch); // Fix to remedy CORS errors in chrome console
-    //DarkReader.enable();
-    DarkReader.auto( {brightness: 100, contrast: 90, sepia: 10} );
-  </script>
+  <!-- dark theme: DarkReader 4.9.135 (self-hosted) -->
+  <script src="/js/darkreader/darkreader.js"></script>
   {%- endif %}
   
-  <!-- KaTeX: renders kramdown's math/tex script tags, no runtime stylesheet injection -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script type="text/javascript">
-    window.addEventListener("DOMContentLoaded", function () {
-      (function run() {
-        if (!window.katex) { setTimeout(run, 50); return; }
-        document.querySelectorAll('script[type^="math/tex"]').forEach(function (el) {
-          var display = el.type.indexOf("mode=display") !== -1;
-          var node = document.createElement(display ? "div" : "span");
-          try {
-            katex.render(el.textContent, node, { displayMode: display, throwOnError: false });
-          } catch (e) {
-            node.textContent = el.textContent;
-          }
-          el.parentNode.replaceChild(node, el);
-        });
-      })();
-    });
-  </script>
+  <!-- KaTeX 0.16.47 (self-hosted): renders kramdown's math/tex script tags -->
+  <link rel="stylesheet" href="/js/katex/katex.min.css">
+  <script defer src="/js/katex/katex.min.js"></script>
+
+  <!-- site bootstrap: highlight.js, DarkReader, KaTeX, Mermaid, Gifffer, share buttons -->
+  <script defer src="/js/site.js"></script>
 
 </head>

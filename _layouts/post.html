@@ -29,14 +29,8 @@ layout: default
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
 
-{% include comments.html %}
+{% if site.comments_repo %}{% include comments.html %}{% endif %}
 
-<script type="text/javascript" src="/js/gifffer.min.js"></script>
-<script>window.onload = function() { Gifffer(); }</script>
-<script type="text/javascript" src="/js/copy-code-button.js"></script>
-<script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
-  if (document.querySelector('.mermaid')) {
-    mermaid.initialize({ startOnLoad: true });
-  }
-</script>
+<!-- Gifffer and Mermaid are initialised by /js/site.js (no inline scripts, see CSP in head.html) -->
+<script src="/js/gifffer.min.js"></script>
+<script src="/js/copy-code-button.js"></script>

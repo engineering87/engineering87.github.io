@@ -1,0 +1,33 @@
+---
+layout: page
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+
+<div class="not-found">
+  <p class="not-found__code" aria-hidden="true">404</p>
+
+  <p class="not-found__lead">
+    This page does not exist, or it has moved. Even well-designed distributed systems lose a message now and then.
+  </p>
+
+  <p class="not-found__actions">
+    <a class="not-found__btn" href="{{ "/" | relative_url }}">Go to the home page</a>
+    <a class="not-found__btn not-found__btn--secondary" href="{{ "/archive.html" | relative_url }}">Browse the archive</a>
+  </p>
+
+  <h2>Latest articles</h2>
+  <ul class="not-found__posts">
+    {%- for post in site.posts limit: 5 %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <p class="not-found__hint">
+    Followed a broken link from this site? Please <a href="{{ "/contact.html" | relative_url }}">let me know</a> so I can fix it.
+  </p>
+</div>
