@@ -3,6 +3,11 @@
   
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Content Security Policy: GitHub Pages cannot send custom headers, so it is declared here.
+       'unsafe-inline' is still needed for the inline bootstraps (gtag, hljs, KaTeX, DarkReader, share buttons),
+       but external code is limited to the origins listed below. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://utteranc.es; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://cdn.jsdelivr.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://utteranc.es; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Begin SEO -->
   {% seo %}
@@ -29,7 +34,8 @@
   
   {% if jekyll.environment == 'production' -%}
   <!-- dark theme using DarkReader -->
-  <script src="//unpkg.com/darkreader@4.9.40/darkreader.js"></script>
+  <!-- self-hosted DarkReader v4.9.135 -->
+  <script src="/js/darkreader/darkreader.js"></script>
   <script type="text/javascript">
     DarkReader.setFetchMethod(window.fetch); // Fix to remedy CORS errors in chrome console
     //DarkReader.enable();
@@ -38,8 +44,10 @@
   {%- endif %}
   
   <!-- KaTeX: renders kramdown's math/tex script tags, no runtime stylesheet injection -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css"
+        integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"
+          integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
   <script type="text/javascript">
     window.addEventListener("DOMContentLoaded", function () {
       (function run() {

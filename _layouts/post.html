@@ -29,14 +29,23 @@ layout: default
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
 
-{% include comments.html %}
+{% if site.comments_repo %}{% include comments.html %}{% endif %}
 
 <script type="text/javascript" src="/js/gifffer.min.js"></script>
 <script>window.onload = function() { Gifffer(); }</script>
 <script type="text/javascript" src="/js/copy-code-button.js"></script>
-<script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
-  if (document.querySelector('.mermaid')) {
-    mermaid.initialize({ startOnLoad: true });
-  }
+<script>
+  // Mermaid pinned to an exact version with SRI, loaded only on pages that contain diagrams.
+  (function () {
+    if (!document.querySelector('.mermaid')) return;
+    var s = document.createElement('script');
+    s.src = "https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.min.js";
+    s.integrity = "sha384-N3QqR/7q+xm3BGX+CBbNI8AUmRRqcsDzToy+0z1NLDI0QmTKW8zvwLvqulJgk3dP";
+    s.crossOrigin = "anonymous";
+    s.onload = function () {
+      window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+      window.mermaid.run({ querySelector: '.mermaid' });
+    };
+    document.head.appendChild(s);
+  })();
 </script>
