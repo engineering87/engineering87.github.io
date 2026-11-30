@@ -13,13 +13,14 @@ social:
     - https://github.com/engineering87
     - https://orcid.org/0009-0009-5524-6984
     - https://sessionize.com/engineering87/
-twitter:
-  card: summary_large_image
+# No `twitter:` block on purpose: without a real X account, jekyll-seo-tag would emit an
+# empty twitter:site and a fake twitter:creator ("@Francesco Del Re") that anyone could register.
+# The large preview card is still used, because every page has an image (see `defaults`).
+# If you open an X account, add:  twitter: { username: your_handle }
 
 # Email / Social media user names used by the minima theme:
 # All of these are optional and can be removed or commented out
 email: "francesco.delre@protonmail.com"
-#twitter_username: "twitteruser"
 github_username: "engineering87"
 linkedin_username: "francesco-delre"
 
