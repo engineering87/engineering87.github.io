@@ -48,3 +48,11 @@ defaults:
       type: post
     values:
       tags: Other
+
+# Repository-only files, not published on the site
+exclude:
+  - README.md
+  - assets/readme
+  - Gemfile
+  - Gemfile.lock
+  - vendor

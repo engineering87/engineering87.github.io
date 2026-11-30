@@ -1,1 +1,7 @@
 ﻿_site
+
+.jekyll-cache
+.sass-cache
+# local preview only (GitHub Pages does not need them)
+Gemfile
+Gemfile.lock
