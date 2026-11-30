@@ -114,7 +114,8 @@ Even a static blog deserves a careful setup:
 ├── aboutme.md           # About me
 ├── archive.md           # Blog Archive, grouped by tag
 ├── contact.md           # Contact
-└── privacy.md           # Privacy & cookie policy
+├── privacy.md           # Privacy & cookie policy
+└── 404.html             # custom "page not found" page
 ```
 
 ## ✍️ Writing a new post
@@ -130,7 +131,7 @@ Even a static blog deserves a careful setup:
    ```
 
 3. Use fenced code blocks with a language (` ```csharp `, ` ```sql `…) for syntax highlighting, and `<pre class="mermaid">…</pre>` for diagrams.
-4. Put images in `assets/img/<post-slug>/` and reference them with absolute paths (`/assets/img/...`).
+4. Put images in `assets/img/<post-slug>/` and reference them with absolute paths (`/assets/img/...`). Link previews on LinkedIn, X and Slack use `assets/img/social-card.png` by default. A post can set its own `image: /assets/img/<post-slug>/cover.png` (1200×630) in front matter.
 5. Push to `main`: GitHub Pages publishes the post within a minute or two.
 
 ## 💻 Run it locally

@@ -1,6 +1,20 @@
 title: "Francesco Del Re’s Blog"
 author: "Francesco Del Re"
-description: "engineering87.github.io" # This will show up in places like twitter, linkedin, etc, if you share your sites url as a post.
+# Shown by search engines and in link previews (LinkedIn, X, Slack...). Keep it under ~160 characters.
+description: "Software architecture, resilient distributed systems, .NET and AI engineering: practical articles from modernizing large-scale Public Administration systems."
+url: "https://engineering87.github.io"
+lang: en
+
+# SEO and social previews (jekyll-seo-tag)
+social:
+  name: "Francesco Del Re"
+  links:
+    - https://www.linkedin.com/in/francesco-delre
+    - https://github.com/engineering87
+    - https://orcid.org/0009-0009-5524-6984
+    - https://sessionize.com/engineering87/
+twitter:
+  card: summary_large_image
 
 # Email / Social media user names used by the minima theme:
 # All of these are optional and can be removed or commented out
@@ -43,6 +57,11 @@ titles_from_headings:
   collections: true
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      # default preview image for every page; a post can override it with its own `image:`
+      image: /assets/img/social-card.png
   - scope:
       path: ""
       type: post
