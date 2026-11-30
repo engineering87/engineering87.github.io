@@ -30,10 +30,10 @@ If you click **Accept** on the cookie banner, the blog loads **Google Analytics 
 
 Your cookie choice is saved in your browser's local storage under the key `cookie-consent`, so the banner does not reappear on every page. It contains only your choice and its date, it is never sent anywhere, and it does not require consent.
 
-## Hosting and content delivery
+## Hosting
 
 - The blog is hosted on **GitHub Pages** (GitHub, Inc.). Like any web server, GitHub receives your IP address and request details in order to deliver the pages and protect the service. See the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
-- Some articles load open-source libraries (KaTeX for formulas, Mermaid for diagrams) from the **jsDelivr** CDN, which likewise receives your IP address to deliver the files. See the [jsDelivr privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+- All scripts, styles and fonts (highlight.js, KaTeX, Mermaid, DarkReader) are served from this site itself: no CDN or other third party receives your data when you read an article. The only exception is Google Analytics, and only if you accept it.
 
 ## Your rights
 
