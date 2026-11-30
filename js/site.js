@@ -49,13 +49,26 @@
   });
 
   // --- Share buttons: <div data-share-url="..."> opens a popup --------------
+  // The URLs come from _includes/sharelinks.html. They are still checked against an
+  // allowlist, so a tampered attribute can never open javascript:, data: or other sites.
+  var SHARE_HOSTS = ['www.facebook.com', 'twitter.com', 'x.com', 'www.linkedin.com'];
+  function safeShareUrl(value) {
+    if (!value) return null;
+    try {
+      var url = new URL(value);
+      if (url.protocol === 'mailto:') return url;
+      if (url.protocol === 'https:' && SHARE_HOSTS.indexOf(url.hostname) !== -1) return url;
+    } catch (err) { /* invalid URL */ }
+    return null;
+  }
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-share-url]');
     if (!btn) return;
     e.preventDefault();
-    var url = btn.getAttribute('data-share-url');
-    if (url.indexOf('mailto:') === 0) { window.location.href = url; return; } // no empty popup for email
-    window.open(url, 'popup', 'width=600,height=600,noopener,noreferrer');
+    var url = safeShareUrl(btn.getAttribute('data-share-url'));
+    if (!url) return;
+    if (url.protocol === 'mailto:') { window.location.href = url.href; return; } // no empty popup for email
+    window.open(url.href, 'popup', 'width=600,height=600,noopener,noreferrer');
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
