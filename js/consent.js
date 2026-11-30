@@ -13,8 +13,26 @@
   'use strict';
 
   var script = document.currentScript;
-  var GA_ID = script && script.getAttribute('data-ga-id');
-  var PRIVACY_URL = (script && script.getAttribute('data-privacy-url')) || '/privacy.html';
+  // Both values come from data-* attributes rendered by Jekyll. They are still
+  // validated, so a tampered attribute can never inject a script or a javascript: link.
+  var GA_ID = validGaId(script && script.getAttribute('data-ga-id'));
+  var PRIVACY_URL = sameOriginPath(script && script.getAttribute('data-privacy-url'), '/privacy.html');
+
+  function validGaId(id) {
+    return /^G-[A-Z0-9]{4,20}$/.test(id || '') ? id : null;
+  }
+
+  // Accept only a path on this same site (e.g. "/privacy.html"); anything else falls back.
+  function sameOriginPath(value, fallback) {
+    if (!value) return fallback;
+    try {
+      var url = new URL(value, window.location.origin);
+      if (url.origin !== window.location.origin) return fallback;
+      return url.pathname + url.search + url.hash;
+    } catch (e) {
+      return fallback;
+    }
+  }
   var KEY = 'cookie-consent'; // values: "granted" | "denied"
   var VERSION = '1';          // bump to ask everyone again after a policy change
 
