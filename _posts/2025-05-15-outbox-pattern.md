@@ -1,3 +1,7 @@
+---
+tags: ["Resilience", "Distributed Systems", ".NET"]
+---
+
 # Implementing the Outbox Pattern in C#: Ensuring Reliable Event Publishing
 In distributed systems, message communication between services must be ensured with reliability. When we're working with a microservices architecture and event-driven design, we typically have one primary concern: how to publish messages/events reliably when data changes?
 That's when the **Outbox Pattern** comes in.

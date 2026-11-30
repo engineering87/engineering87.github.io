@@ -1,3 +1,7 @@
+---
+tags: [".NET"]
+---
+
 # TemporalCollections: High-Performance, Thread-Safe Temporal Data Structures for .NET
 
 **TemporalCollections** is a personal open-source project I created to address a recurring challenge I encountered while building distributed systems: the lack of ready-to-use, time-aware data structures that are both thread-safe and optimized for time-based querying and pruning.

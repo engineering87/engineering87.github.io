@@ -1,3 +1,7 @@
+---
+tags: ["Resilience", ".NET"]
+---
+
 # Health Checks in Microservices with C#: Readiness, Liveness, and Startup Probes
 In today’s microservices architectures, particularly those that run in Kubernetes, **health checks** for applications are essential for reliability, observability, and straightforward scalability. 
 Kubernetes offers **liveness**, **readiness**, and **startup probes**, which help Kubernetes understand and manage the life-cycle of application containers.

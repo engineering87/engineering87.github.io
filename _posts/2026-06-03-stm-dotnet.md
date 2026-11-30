@@ -1,3 +1,7 @@
+---
+tags: ["Distributed Systems", ".NET"]
+---
+
 # Software Transactional Memory in .NET: Designing Composable Concurrency
 Every system that shares mutable state between threads has to answer one question: how do concurrent operations agree on what the state is. Most of the time we answer it with locks, and most of the time that is enough. The trouble starts when the answer has to hold across several pieces of state at once, because that is where lock-based designs stop composing and start leaking their ordering rules into every corner of the codebase.
 

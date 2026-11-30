@@ -1,3 +1,7 @@
+---
+tags: ["Distributed Systems", "Architecture"]
+---
+
 ## Navigating the CAP Theorem: Mastering Trade-offs in Microservices Architecture
 
 ### ***short blog***

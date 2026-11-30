@@ -1,3 +1,7 @@
+---
+tags: ["Public Administration"]
+---
+
 # Building a Graph of PDND E-Services
 
 The Piattaforma Digitale Nazionale Dati (PDND) is usually described as an interoperability platform, a catalog of APIs, or a governance framework for data exchange across public administrations. These descriptions are all correct, but they tend to focus on individual services and their compliance rather than on the system that emerges when those services are actually used.

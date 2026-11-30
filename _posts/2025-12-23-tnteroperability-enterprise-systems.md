@@ -1,3 +1,7 @@
+---
+tags: ["Public Administration", "Architecture"]
+---
+
 # Interoperability in Enterprise Systems: Integration Patterns for Public Administration and Legacy Landscapes
 Interoperability isn’t “we exposed an API”.  
 

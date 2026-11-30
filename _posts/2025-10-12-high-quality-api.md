@@ -1,3 +1,7 @@
+---
+tags: ["API Design"]
+---
+
 # Designing High-Quality Public APIs
 **Public APIs** serve as the foundation of today's software ecosystems. APIs connect services, allow integrations, and empower companies to create value well beyond their own codebases. 
 When an API is designed well, it becomes invisible. It feels intuitive to use, is predictable to extend, and is stable enough to trust. 

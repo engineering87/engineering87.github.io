@@ -1,3 +1,7 @@
+---
+tags: ["Distributed Systems", "Engineering Practices"]
+---
+
 ## Elevating Microservices with Observability
 
 ### ***short blog***

@@ -1,3 +1,7 @@
+---
+tags: ["Engineering Practices"]
+---
+
 # The Importance of Lint Commit Messages in Software Development
 In the modern world of software engineering, strict adherence to code quality and clarity is the main factor for any team to work together, for enhancing the project and keeping it over time. 
 One of such work practices that has become quite popular over time is a **lint commit messages**. 

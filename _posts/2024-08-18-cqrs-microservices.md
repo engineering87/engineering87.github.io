@@ -1,3 +1,7 @@
+---
+tags: ["Architecture"]
+---
+
 ## Unlocking Scalability: How CQRS Transforms Microservices Architecture
 
 ### ***short blog***

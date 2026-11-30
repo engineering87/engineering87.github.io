@@ -1,3 +1,7 @@
+---
+tags: ["AI"]
+---
+
 # Anatomy of an AI Agent: Building One That Does Not Drift
 
 The anatomy of an agent is not the hard part. It is a loop, a model, a set of tools, and some state, and it fits on one page. Anyone can build one that completes a three step task in a demo.

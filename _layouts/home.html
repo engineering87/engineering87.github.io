@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{%- comment -%}
+  Override of minima 2.5.1 home layout: each post shows a short preview and an
+  estimated reading time (computed at build time, no JavaScript involved).
+{%- endcomment -%}
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  {%- if site.posts.size > 0 -%}
+    <h2 class="post-list-heading">{{ page.list_title | default: "Latest articles" }}</h2>
+    <ul class="post-list">
+      {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+      {%- for post in site.posts -%}
+      {%- assign text = post.content | strip_html | remove: "short blog" | strip_newlines -%}
+      {%- assign words = text | number_of_words -%}
+      {%- assign minutes = words | plus: 199 | divided_by: 200 | floor | at_least: 1 -%}
+      <li class="post-card">
+        <span class="post-meta">
+          {{ post.date | date: date_format }} · {{ minutes }} min read
+          {%- if post.tags.size > 0 %} ·
+            {%- for tag in post.tags %} <a class="post-card__tag" href="{{ "/archive.html" | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}
+          {%- endif %}
+        </span>
+        <h3>
+          <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </h3>
+        <p class="post-card__excerpt">{{ text | truncatewords: 32 }}</p>
+      </li>
+      {%- endfor -%}
+    </ul>
+
+    <p class="rss-subscribe">Subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a> to get new articles in your feed reader.</p>
+  {%- endif -%}
+
+</div>

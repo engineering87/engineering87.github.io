@@ -1,3 +1,7 @@
+---
+tags: ["API Design", ".NET"]
+---
+
 # Understanding JWT Tokens: A Practical Introduction with C# Examples
 Nowadays, with distributed systems and stateless APIs, it is very important to transmit information securely among parties. 
 As one of the most popular standards for that purpose, we have JSON Web Tokens.

@@ -107,12 +107,12 @@ Even a static blog deserves a careful setup:
 ├── _config.yml          # site settings: title, navigation, plugins, analytics ID
 ├── _posts/              # articles, one Markdown file per post
 ├── _includes/           # head (CSP, scripts), footer, share buttons
-├── _layouts/            # post layout
+├── _layouts/            # post and home layouts (previews, reading time)
 ├── assets/img/          # images used in the articles
 ├── css/override.css     # theme overrides and cookie banner styles
 ├── js/                  # site.js, consent.js and self-hosted libraries
 ├── aboutme.md           # About me
-├── archive.md           # Blog Archive, grouped by tag
+├── archive.md           # Blog Archive, by topic and by year
 ├── contact.md           # Contact
 ├── privacy.md           # Privacy & cookie policy
 └── 404.html             # custom "page not found" page
@@ -121,14 +121,17 @@ Even a static blog deserves a careful setup:
 ## ✍️ Writing a new post
 
 1. Create `_posts/YYYY-MM-DD-short-slug.md`. The date and slug become the URL: `/YYYY/MM/DD/short-slug.html`. Avoid spaces in the file name.
-2. Start the file with a `# Title` heading. It is used as the post title, so front matter is optional. Add front matter only when you need it, for example for tags:
+2. Start the file with a small front matter that lists the post's topics, then a `# Title` heading, which becomes the post title:
 
    ```markdown
    ---
-   title: "Designing High-Quality Public APIs"
-   tags: [API, Architecture]
+   tags: ["API Design", ".NET"]
    ---
+
+   # Designing High-Quality Public APIs
    ```
+
+   Reuse the existing topics so the archive and the home page group the post correctly: `.NET`, `AI`, `API Design`, `Architecture`, `Distributed Systems`, `Engineering Practices`, `Public Administration`, `Resilience`. A post without tags ends up under "Other".
 
 3. Use fenced code blocks with a language (` ```csharp `, ` ```sql `…) for syntax highlighting, and `<pre class="mermaid">…</pre>` for diagrams.
 4. Put images in `assets/img/<post-slug>/` and reference them with absolute paths (`/assets/img/...`). Link previews on LinkedIn, X and Slack use `assets/img/social-card.png` by default. A post can set its own `image: /assets/img/<post-slug>/cover.png` (1200×630) in front matter.

@@ -1,3 +1,7 @@
+---
+tags: ["Architecture", "Resilience"]
+---
+
 # Cell‑Based Architecture: pragmatic isolation at scale
 Large systems fail for predictable reasons: shared bottlenecks, shared state, and shared deployment units. Even when services are “small”, the operational failure domain often remains one big bucket.
 A cell-based architecture breaks that bucket into smaller ones. The workload is replicated into isolated cells and traffic is partitioned across them, so failures and rollouts can be managed cell by cell.

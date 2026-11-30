@@ -1,3 +1,7 @@
+---
+tags: ["Architecture", "API Design"]
+---
+
 ## Harnessing the Power of Gateway Aggregation
 
 ### ***short blog***
