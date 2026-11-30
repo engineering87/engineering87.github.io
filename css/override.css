@@ -43,3 +43,86 @@ hr {
   font-size: 2.5em;
   opacity: 0.3;
 }
+
+/* Cookie consent banner (js/consent.js) */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 44px 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cookie-banner__close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #555;
+  font-size: 22px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.cookie-banner__close:hover,
+.cookie-banner__close:focus-visible {
+  background: #eee;
+  color: #111;
+}
+
+.cookie-banner__text {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Accept and Reject get the same weight on purpose: no nudging. */
+.cookie-banner__btn {
+  min-width: 96px;
+  padding: 8px 16px;
+  border: 1px solid #2a7ae2;
+  border-radius: 6px;
+  background: #fff;
+  color: #2a7ae2;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cookie-banner__btn:hover,
+.cookie-banner__btn:focus-visible {
+  background: #2a7ae2;
+  color: #fff;
+}
+
+.cookie-settings-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2a7ae2;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}

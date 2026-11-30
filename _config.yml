@@ -8,6 +8,12 @@ email: "francesco.delre@protonmail.com"
 #twitter_username: "twitteruser"
 github_username: "engineering87"
 linkedin_username: "francesco-delre"
+
+# Pages shown in the top navigation (privacy.html is linked from the footer instead)
+header_pages:
+  - aboutme.md
+  - archive.md
+  - contact.md
 #facebook_username: username
 #flickr_username: username
 #instagram_username: username
