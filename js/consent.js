@@ -7,32 +7,22 @@
  * - The choice is stored in localStorage (a technical, strictly necessary item)
  *   and can be changed at any time via any element with [data-cookie-settings].
  *
- * Usage: <script src="/js/consent.js" data-ga-id="G-XXXX" data-privacy-url="/privacy.html" defer></script>
+ * Usage: <script src="/js/consent.js" data-ga-id="G-XXXX" defer></script>
  */
 (function () {
   'use strict';
 
   var script = document.currentScript;
-  // Both values come from data-* attributes rendered by Jekyll. They are still
-  // validated, so a tampered attribute can never inject a script or a javascript: link.
+  // The measurement ID comes from a data-* attribute rendered by Jekyll and is validated,
+  // so a tampered attribute can never change the script that gets loaded.
   var GA_ID = validGaId(script && script.getAttribute('data-ga-id'));
-  var PRIVACY_URL = sameOriginPath(script && script.getAttribute('data-privacy-url'), '/privacy.html');
+  // Fixed path, not read from the page: nothing in the DOM can turn it into another link.
+  var PRIVACY_URL = '/privacy.html';
 
   function validGaId(id) {
     return /^G-[A-Z0-9]{4,20}$/.test(id || '') ? id : null;
   }
 
-  // Accept only a path on this same site (e.g. "/privacy.html"); anything else falls back.
-  function sameOriginPath(value, fallback) {
-    if (!value) return fallback;
-    try {
-      var url = new URL(value, window.location.origin);
-      if (url.origin !== window.location.origin) return fallback;
-      return url.pathname + url.search + url.hash;
-    } catch (e) {
-      return fallback;
-    }
-  }
   var KEY = 'cookie-consent'; // values: "granted" | "denied"
   var VERSION = '1';          // bump to ask everyone again after a policy change
 

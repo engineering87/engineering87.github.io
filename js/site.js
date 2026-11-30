@@ -48,31 +48,35 @@
     if (window.Gifffer) window.Gifffer();
   });
 
-  // --- Share buttons: <div data-share-url="..."> opens a popup --------------
-  // The URLs come from _includes/sharelinks.html. They are still checked against an
-  // allowlist, so a tampered attribute can never open javascript:, data: or other sites.
-  var SHARE_HOSTS = ['www.facebook.com', 'twitter.com', 'x.com', 'www.linkedin.com'];
-  function safeShareUrl(value) {
-    if (!value) return null;
-    try {
-      var url = new URL(value);
-      if (url.protocol === 'mailto:') return url;
-      if (url.protocol === 'https:' && SHARE_HOSTS.indexOf(url.hostname) !== -1) return url;
-    } catch (err) { /* invalid URL */ }
-    return null;
+  // --- Share buttons: <div data-share="linkedin"> opens a popup -------------
+  // The page only says WHICH network; every URL is built here from a fixed prefix, and the
+  // page address and title are always percent-encoded. Nothing in the DOM can change the
+  // destination, so no javascript:, data: or third-party link can ever be opened.
+  function shareUrl(network) {
+    var page = encodeURIComponent(window.location.origin + window.location.pathname);
+    var heading = document.querySelector('.post-title');
+    var title = encodeURIComponent((heading ? heading.textContent : document.title).trim());
+    switch (network) {
+      case 'facebook': return 'https://www.facebook.com/share.php?u=' + page;
+      case 'twitter':  return 'https://twitter.com/intent/tweet?url=' + page + '&text=' + title;
+      case 'linkedin': return 'https://www.linkedin.com/sharing/share-offsite/?url=' + page;
+      case 'mail':     return 'mailto:?subject=' + encodeURIComponent('[Blog] Francesco Del Re - ') + title + '&body=' + page;
+      default:         return null;
+    }
   }
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest && e.target.closest('[data-share-url]');
+    var btn = e.target.closest && e.target.closest('[data-share]');
     if (!btn) return;
     e.preventDefault();
-    var url = safeShareUrl(btn.getAttribute('data-share-url'));
+    var network = btn.getAttribute('data-share');
+    var url = shareUrl(network);
     if (!url) return;
-    if (url.protocol === 'mailto:') { window.location.href = url.href; return; } // no empty popup for email
-    window.open(url.href, 'popup', 'width=600,height=600,noopener,noreferrer');
+    if (network === 'mail') { window.location.href = url; return; } // no empty popup for email
+    window.open(url, 'popup', 'width=600,height=600,noopener,noreferrer');
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    var btn = e.target.closest && e.target.closest('[data-share-url]');
+    var btn = e.target.closest && e.target.closest('[data-share]');
     if (btn) { e.preventDefault(); btn.click(); }
   });
 })();
