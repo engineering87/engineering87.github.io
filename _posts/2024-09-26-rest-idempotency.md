@@ -1,3 +1,7 @@
+---
+tags: ["API Design", ".NET"]
+---
+
 # Ensuring Idempotency in REST APIs: Why It Matters and How to Implement It in .NET
 Idempotency is a key principle in the design of RESTful APIs that ensures stability and reliability for consumers. Alongside the concept of statelessness, idempotency plays a crucial role in preventing duplicate operations, especially in systems where network unreliability or retries can result in unintended behavior.
 

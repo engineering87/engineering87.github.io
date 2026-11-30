@@ -1,3 +1,7 @@
+---
+tags: ["Engineering Practices", ".NET"]
+---
+
 # Clean Code in .NET: Writing Maintainable and Scalable Software
 Writing clean code is essential for building maintainable, scalable, and efficient software solutions. 
 In .NET development, following clean code principles helps improve code readability, reduces technical debt, and better collaboration among developers. 

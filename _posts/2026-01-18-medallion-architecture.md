@@ -1,3 +1,7 @@
+---
+tags: ["Public Administration", "Architecture"]
+---
+
 # Medallion Architecture for PDND Interoperability Data in Public Administration  
 *(Bronze → Silver → Gold as a path to progressively higher data quality)*
 

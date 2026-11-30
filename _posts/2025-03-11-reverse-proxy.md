@@ -1,3 +1,7 @@
+---
+tags: ["Architecture", ".NET"]
+---
+
 # Reverse Proxy: What It Is, What It Does, and a Practical Example with Microsoft’s YARP
 The concept of a **reverse proxy** is widely used in distributed systems architecture. In this article, we’ll explore what a reverse proxy is, why it’s beneficial, and how to implement one using **YARP** Microsoft’s reverse proxy library.
 

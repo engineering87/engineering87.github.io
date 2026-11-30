@@ -1,3 +1,7 @@
+---
+tags: ["Architecture", "Resilience"]
+---
+
 ## Avoid microservices chain of depedencies
 
 ### ***short blog***

@@ -1,3 +1,7 @@
+---
+tags: ["AI"]
+---
+
 # Pick the model by token profile, not by benchmarks alone
 
 *A benchmark tells you which capability tier a model belongs to. It cannot tell you what that model will cost on your work. This piece is about the second axis, and the map it produces.*

@@ -1,3 +1,7 @@
+---
+tags: ["Resilience", "Distributed Systems"]
+---
+
 ## Safeguarding Microservices: The Power of Circuit Breaker Patterns
 
 ### ***short blog***

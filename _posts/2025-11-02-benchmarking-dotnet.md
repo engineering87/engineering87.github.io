@@ -1,3 +1,7 @@
+---
+tags: ["Engineering Practices", ".NET"]
+---
+
 # Benchmarking in .NET: Measuring What Really Matters
 Issues with performance in code rarely arise from intentionally bad behavior, instead, they're usually based on **assumptions**. 
 Developers tend to believe they know what's fast and what's not, but modern .NET runtimes can be too complex to use intuition alone. 

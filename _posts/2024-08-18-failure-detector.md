@@ -1,3 +1,7 @@
+---
+tags: ["Distributed Systems", "Resilience"]
+---
+
 ## Failure Detection in Distributed Systems
 
 ### ***short blog***

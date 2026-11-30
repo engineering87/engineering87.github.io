@@ -1,3 +1,7 @@
+---
+tags: ["Resilience", ".NET"]
+---
+
 # Breaking Things on Purpose: From Reliability Math to Chaos Engineering in .NET
 
 I have lost count of the pull requests I approved that wrapped a flaky call in a retry policy. They all look responsible. Someone noticed an intermittent failure, added a circuit breaker and a timeout, wrote a sentence about improving resilience, and we merged it. The code sits in production, calm and reassuring, and mostly nobody finds out whether it works because the specific failure it was written for either never arrives or comes at three in the morning when no one is watching the right dashboard.

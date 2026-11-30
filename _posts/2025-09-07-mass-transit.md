@@ -1,3 +1,7 @@
+---
+tags: ["Distributed Systems", ".NET"]
+---
+
 # Building Resilient Distributed Systems with MassTransit in .NET
 In today’s software landscape, applications rarely live in isolation. 
 Modern systems need to talk to each other: services exchange data, workflows span multiple applications, and events need to propagate across boundaries.

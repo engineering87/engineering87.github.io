@@ -1,22 +1,33 @@
-# Contact
- 
-If you want to get in touch, here are the best channels.
+---
+layout: page
+title: Contact
+---
 
-## Primary channels
+<p class="about-lead">
+  Questions about an article, an invitation to speak, a collaboration, or feedback on my book? I am happy to hear from you.
+</p>
 
-- **Email:** francesco.delre@protonmail.com
-- **LinkedIn:** https://www.linkedin.com/in/francesco-delre  
-- **GitHub:** https://github.com/engineering87  
+## Write to me
 
-## Writing & technical content
+- **Email:** [francesco.delre@protonmail.com](mailto:francesco.delre@protonmail.com)
+- **LinkedIn:** [linkedin.com/in/francesco-delre](https://www.linkedin.com/in/francesco-delre/), the best place for professional contacts
 
-- **Blog / articles:** https://engineering87.github.io/  
-- **SharpCoding community:** https://www.sharpcoding.it  
+## Talks and events
 
-## Speaking & events
+To invite me to a conference or a meetup, you can find my talks, abstracts and speaker profile on **[Sessionize](https://sessionize.com/engineering87/)**. I mainly speak about distributed systems, resilience, .NET architecture and AI in software engineering.
 
-- **Sessionize (talks, abstracts, speaker profile):** https://sessionize.com/engineering87/  
+## Code and open source
 
-## Research / publications
+- **GitHub:** [github.com/engineering87](https://github.com/engineering87). Issues and pull requests on my repositories are welcome.
+- **NuGet:** [nuget.org/profiles/engineering87](https://www.nuget.org/profiles/engineering87)
 
-- **ORCID:** https://orcid.org/0009-0009-5524-6984  
+## Writing and research
+
+- **My book:** [Designing Self-Healing Systems with .NET](/aboutme.html#my-book) (Apress, 2026)
+- **ORCID:** [0009-0009-5524-6984](https://orcid.org/0009-0009-5524-6984)
+- **Community:** [SharpCoding](https://www.sharpcoding.it/)
+- **Stay updated:** follow the blog via [RSS](/feed.xml)
+
+<p class="contact-note">
+  This site has no contact form, so nothing you write is collected here: messages go straight to the channel you choose. See the <a href="/privacy.html">privacy policy</a>.
+</p>

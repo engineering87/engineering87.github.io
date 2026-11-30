@@ -1,3 +1,7 @@
+---
+tags: ["Architecture", ".NET"]
+---
+
 # The Pragmatic Power of Modular Monoliths in .NET
 A modular monolith provides a hybrid architecture, keeping the single deployability aspect of a traditional monolith while enforcing solid module boundaries like microservices. 
 Technically, an application is ultimately a single deployable unit, but internally the application is made up of distinct encapsulated components, each providing a distinct domain or business functionality.

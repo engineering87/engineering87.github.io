@@ -11,7 +11,7 @@ I lead modernization and digital transformation programs in the Welfare Public A
 
 Behind the leadership role there is over a decade of hands-on engineering, and I still write code, publish libraries and review architectures. My work sits at the demanding end of the discipline: **high-complexity distributed architectures, concurrency, and the resilience of systems that cannot afford to fail**. It is the kind of engineering where correctness has to be reasoned about rather than assumed, and it is what this blog, my open-source work and my book keep coming back to.
 
-## 📘 My book
+## 📘 My book {#my-book}
 
 <div class="about-book">
   <img class="about-book__cover" src="/assets/img/about/book-cover.jpg" alt="Cover of Designing Self-Healing Systems with .NET" width="160" height="244" loading="lazy">

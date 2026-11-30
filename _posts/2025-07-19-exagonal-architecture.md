@@ -1,3 +1,7 @@
+---
+tags: ["Architecture", ".NET"]
+---
+
 # Hexagonal Architecture with .NET: Designing for Testability and Adaptability
 In an era where software must evolve rapidly, integrate seamlessly, and remain robust over time, how we architect our systems matters more than ever. 
 Among the architectural styles that have been successful in enabling maintainability, testability, and flexibility is Hexagonal Architecture, or the Ports and Adapters architecture.
